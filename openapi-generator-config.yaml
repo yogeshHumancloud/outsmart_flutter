@@ -1,0 +1,57 @@
+generators:
+  - name: dart-dio
+    output-dir: lib/data/datasources/remote/generated
+    input-spec: https://your-api.com/swagger.json  # Replace with your actual API endpoint
+    additional-properties:
+      packageName: outsmart_safety_api_client
+      pubName: outsmart_safety_api_client
+      pubVersion: 1.0.0
+      pubDescription: Generated API client for Outsmart Safety app
+      serialization-library: json_annotation
+      wrapper: none
+      nullable-fields: true
+      use-enum-extension: true
+      sort-model-properties-by-required-flag: true
+      source-folder: ''
+    config:
+      # Generate separate files for better organization
+      generate-tests: false
+      generate-docs: false
+      # Dart-specific configurations
+      disallow-additional-properties-if-not-present: false
+      ensure-unique-params: true
+      legacy-discriminator-behavior: false
+      prepend-form-or-body-parameters: true
+      sort-params-by-required-flag: true
+      use-oneOfDiscriminatorLookup: true
+      # Model configurations
+      serialize-big-decimal-as-string: true
+      # API configurations
+      client-package: client
+      models-package: models
+      apis-package: api
+
+# Alternative configuration for multiple API endpoints
+# generators:
+#   - name: dart-dio
+#     output-dir: lib/data/datasources/remote/generated
+#     input-spec: https://auth-api.outsmartsafety.com/swagger.json
+#     additional-properties:
+#       packageName: auth_api_client
+#       models-package: auth_models
+#       apis-package: auth_api
+#   
+#   - name: dart-dio
+#     output-dir: lib/data/datasources/remote/generated
+#     input-spec: https://security-api.outsmartsafety.com/swagger.json
+#     additional-properties:
+#       packageName: security_api_client
+#       models-package: security_models
+#       apis-package: security_api
+
+# Instructions:
+# 1. Replace the input-spec URL with your actual API endpoint
+# 2. Update packageName and other properties as needed
+# 3. Run: flutter packages pub run openapi_generator generate
+# 4. The generated files will be placed in lib/data/datasources/remote/generated/
+
